@@ -1,0 +1,236 @@
+<p align="center">
+  <img src="assets/logo.svg" alt="ShowMe logo" width="72" height="72" />
+</p>
+
+<h1 align="center">ShowMe</h1>
+
+<p align="center">
+  <strong>Show, don’t tell — inside your AI chat.</strong><br />
+  A zero-bloat, pen- and touch-ready visual sketch canvas built on the open
+  <a href="https://github.com/modelcontextprotocol/ext-apps">MCP Apps</a> standard (<code>io.modelcontextprotocol/ui</code>).
+</p>
+
+<p align="center">
+  <a href="#how-it-works">How It Works</a> ·
+  <a href="#compatibility-matrix">Compatibility</a> ·
+  <a href="#quick-start">Quick Start</a> ·
+  <a href="#security--privacy">Security</a> ·
+  <a href="docs/LAUNCH_COPY.md">Launch Copy</a>
+</p>
+
+---
+
+Sometimes typing *"move the left box down a bit and add three horizontal bars beside a square"* takes five paragraphs — when a five-second scribble says it immediately.
+
+**ShowMe** pops open a clean drawing canvas right inside your conversation (or in your browser when a client doesn’t support inline UI). Sketch with an Apple Pencil, Surface Pen, S Pen, finger, or mouse — or paste a screenshot and mark it up with red ink — then tap **Attach** to hand the PNG straight to your assistant.
+
+## Why ShowMe?
+
+- **Built for quick visual intent, not bloated whiteboards.** No accounts, no watermarks, no megabyte diagramming runtime. One self-contained HTML bundle (~68 KB gzipped, zero external dependencies).
+- **Raw Pointer Events for every pen & touch device.** Uses `pointerType` (`pen` / `touch` / `mouse`), stylus pressure curves, and `getCoalescedEvents()` for responsive ink, plus a stylus-detected **Pen only (palm rejection)** toggle.
+- **Non-destructive screenshot annotation.** Paste (`Cmd/Ctrl+V`), drag & drop, or pick a screenshot. The eraser operates on a separate offscreen ink layer so you never erase your background image.
+- **Smart inline vs. pop-out browser fallback.** Automatically checks `io.modelcontextprotocol/ui` via MCP `clientCapabilities`: UI-capable hosts render inline right in chat; terminal CLIs automatically return a local browser link; hybrid mobile/desktop users can opt into expiring Wi-Fi links with `SHOWME_LAN_FALLBACK=1` (or ask for `open_mobile_canvas` anytime).
+- **100% local & MIT licensed.** Zero cloud relay, zero telemetry, zero third-party branding.
+
+---
+
+## How It Works
+
+### 1. Ask for the canvas in plain English (or `/sketch`)
+
+> *"Open the sketch canvas so I can explain a graphic I want you to create in the Bauhaus style."*
+
+<p align="center">
+  <img src="assets/canvas-clean.png" alt="Clean ShowMe canvas with compact toolbar, dot grid, note field, and Save/Attach action" width="820" />
+</p>
+
+### 2. Draw directly with pen, touch, or mouse — then hit **Attach**
+
+<p align="center">
+  <img src="assets/example-sketch.png" alt="Quick red-pen hand-drawn sketch spelling JEREMY over a horizontal divider and asymmetric geometric grid" width="680" />
+</p>
+
+### 3. Follow up with your prompt — your assistant sees the sketch natively
+
+> *"Here is the sketch of what I’m looking for."*
+
+<p align="center">
+  <img src="assets/example-bauhaus-poster.jpg" alt="Finished Weimar/Dessau Bauhaus poster generated from the hand-drawn sketch" width="680" />
+</p>
+
+*(In UI-capable hosts, the canvas attaches a `showme://sketch/...` PNG resource link + your optional note directly onto your next message. Any vision model without `updateModelContext` can call `get_latest_sketch` to pull the same PNG.)*
+
+---
+
+## Compatibility Matrix
+
+ShowMe adapts cleanly to whichever harness, app, CLI, or OS you’re using:
+
+| Harness / Client | Inline MCP App | Side Pane | Browser Pop-Out Fallback | Notes |
+|---|:---:|:---:|:---:|---|
+| **Google Antigravity Desktop App** | Yes | Yes (`+` menu) | Optional (`SHOWME_LAN_FALLBACK=1`) | `open_canvas` renders inline; `open_canvas_pane` adds the side-pane tab |
+| **Google Antigravity Web (`antigravity.google.com`)** | Yes | Yes | Optional (`SHOWME_LAN_FALLBACK=1`) | Works cleanly with touch & stylus right in a mobile/tablet browser |
+| **Google Antigravity Mobile App** (iOS / Android / Duo) | Not yet | — | Yes (`open_mobile_canvas` or `SHOWME_LAN_FALLBACK=1`) | Use the web view for inline canvas, or tap the tokenized Wi-Fi link |
+| **Google Antigravity CLI (`agy`)** | No | — | **Auto** (localhost URL) | Auto-detected via missing `io.modelcontextprotocol/ui` capability |
+| **Claude Desktop & Claude Web** | Yes | — | Optional | Standard SEP-1865 MCP App iframe |
+| **Claude Code (CLI)** | No | — | **Auto** (localhost URL) | Opens local canvas URL; agent reads PNG via `get_latest_sketch` |
+| **Cursor** | Yes | — | Optional | Renders inline when MCP Apps UI is enabled; falls back cleanly otherwise |
+| **ChatGPT (MCP Apps–enabled tiers)** | Yes | — | Optional | Uses standard `ui://` resource + `RESOURCE_MIME_TYPE` |
+| **Standalone Browser (`--open` / `--lan`)** | — | — | **Direct** | No MCP host needed — saves PNG to `~/.showme/sketches/` and copies path |
+
+### Operating Systems & Input Devices
+
+| Platform | Pen / Stylus | Touch | Mouse / Trackpad |
+|---|:---:|:---:|:---:|
+| **macOS** (desktop, Sidecar, touch) | Yes (via Sidecar / browser) | Yes | Yes |
+| **Windows 10 / 11** (Surface, touch laptops) | Yes (pressure + palm rejection) | Yes | Yes |
+| **Linux** (desktop, touchscreens, Wayland/X11) | Yes (where browser exposes Pointer Events) | Yes | Yes |
+| **iPadOS** (Apple Pencil in browser / web view) | Yes (pressure + coalesced events) | Yes | Yes |
+| **iOS** (iPhone) | — | Yes | — |
+| **Android / Surface Duo** (S Pen, USI, Slim Pen) | Yes (pressure + palm rejection) | Yes | — |
+
+> **Switching between desktop & mobile mid-conversation?**  
+> An MCP server talks to your host machine — it can’t tell if you switched from your laptop to a native mobile app inside the same chat. Set `SHOWME_LAN_FALLBACK=1` (or pass `--lan-fallback`) to always print an expiring, token-protected Wi-Fi fallback link underneath the inline canvas, or ask for `open_mobile_canvas` whenever you need one.
+
+---
+
+## Quick Start
+
+### 1. Build from source
+
+Requirements: **Node.js >= 20**.
+
+```bash
+git clone https://github.com/<your-username>/showme.git
+cd showme
+npm install
+npm run build
+npm run test:mcp
+```
+
+### 2. Connect to your AI client
+
+#### Google Antigravity (Plugin — includes MCP App + `showme` skill)
+
+```bash
+ln -s "$(pwd)" ~/.gemini/config/plugins/showme
+```
+
+Once discovered, **ShowMe** gives you:
+- Inline `open_canvas` in chat (and `/mcp:showme_showme:sketch`)
+- **ShowMe Canvas** in the desktop side pane **`+`** menu (`open_canvas_pane`)
+- The `showme` skill (*"let me sketch this"* opens it automatically)
+- On-demand `open_mobile_canvas` for native mobile apps
+
+To always include a tokenized local Wi-Fi fallback link for switching between desktop and phone/Duo/iPad, add `env` to `mcp_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "showme": {
+      "command": "node",
+      "args": ["${PLUGIN_ROOT}/dist/server.js", "--data-dir=${PLUGIN_DATA}"],
+      "env": {
+        "SHOWME_LAN_FALLBACK": "1"
+      }
+    }
+  }
+}
+```
+
+#### Claude Code
+
+```bash
+claude mcp add showme -- node /ABSOLUTE/PATH/TO/showme/dist/server.js
+```
+
+#### Claude Desktop / Cursor
+
+Add to your MCP config JSON:
+
+```json
+{
+  "mcpServers": {
+    "showme": {
+      "command": "node",
+      "args": ["/ABSOLUTE/PATH/TO/showme/dist/server.js"]
+    }
+  }
+}
+```
+
+#### Standalone CLI (no MCP host required)
+
+```bash
+node dist/server.js --open     # Opens localhost-only canvas in your default browser
+node dist/server.js --lan      # Also prints a token-protected local Wi-Fi link for phone/iPad/Duo
+```
+
+Clicking **Save PNG** writes the image to `~/.showme/sketches/`, prints the file path, and copies your note + path to your clipboard.
+
+---
+
+## Controls & Shortcuts
+
+| Tool / Action | Shortcut | Notes |
+|---|---|---|
+| **Pen** | `P` | Pressure-sensitive when using a stylus (`pointerType === 'pen'`) |
+| **Highlighter** | `H` | Translucent marker overlay |
+| **Eraser** | `E` | Erases ink layer only — never damages a pasted screenshot |
+| **Rectangle / Ellipse / Arrow** | `R` / `O` / `A` | Hold `Shift` for perfect squares & circles |
+| **Text Label** | `T` | Click anywhere to type an inline label with contrast halo |
+| **Stroke Size** | `[` / `]` | Also in the color/stroke popover (plus White / Warm / Dark paper) |
+| **Undo / Redo** | `Cmd/Ctrl+Z` · `Cmd/Ctrl+Shift+Z` | Non-destructive vector operation stack |
+| **Paste Screenshot** | `Cmd/Ctrl+V` | Or drag & drop / click the Image icon |
+| **Attach / Save PNG** | `Cmd/Ctrl+Enter` | Attaches PNG resource link + note pill (or saves to disk in browser mode) |
+
+---
+
+## Security & Privacy
+
+- **100% local:** Sketches stay in `~/.showme/sketches/` (or `--data-dir` / `SHOWME_DATA_DIR`). Nothing leaves your machine.
+- **No unsolicited LAN ports:** By default, ShowMe communicates exclusively over stdio (and binds `127.0.0.1` only when falling back for a non-UI CLI). Local Wi-Fi binding (`0.0.0.0`) happens **only** when you explicitly run `--lan`, set `SHOWME_LAN_FALLBACK=1`, or call `open_mobile_canvas`.
+- **Token-protected & auto-expiring:** Every LAN link requires a random `?t=` session token checked via `crypto.timingSafeEqual` and automatically shuts down after 20 minutes of inactivity.
+- **Strict validation:** Sketch IDs reject path traversal, payloads are capped at 10 MiB, and PNG magic bytes (`89 50 4E 47 0D 0A 1A 0A`) are verified before writing to disk.
+
+---
+
+## Architecture
+
+```text
+├── plugin.json                # Antigravity plugin manifest
+├── mcp_config.json            # Default stdio MCP config (safe: LAN off by default)
+├── skills/showme/SKILL.md     # Companion skill instructing agents when to open ShowMe
+├── assets/                    # Logo + README showcase images
+├── docs/LAUNCH_COPY.md        # Ready-to-use GitHub, social, and blog launch copy
+├── scripts/smoke-test.mjs     # End-to-end stdio MCP + capability + token-auth test
+└── src/
+    ├── server.ts              # MCP App server (stdio) + localhost / tokenized LAN CLI
+    ├── storage.ts             # Validated PNG + JSON persistence
+    └── ui/
+        ├── index.html         # Accessible toolbar + Popover API menus
+        ├── styles.css         # Host-themed CSS using MCP Apps style variables
+        ├── icons.ts           # Inline SVG icons (zero external dependencies)
+        ├── engine.ts          # Pure Pointer Events vector scene + offscreen ink layer
+        └── main.ts            # @modelcontextprotocol/ext-apps bridge + standalone/LAN mode
+```
+
+### MCP Surface
+
+| Kind | Name / URI | Purpose |
+|---|---|---|
+| Resource | `ui://showme/canvas.html` | Self-contained HTML MCP App (`text/html;profile=mcp-app`) |
+| Resource Template | `showme://sketch/{filename}` | Persisted PNG blob returned when models read `resource_link`s |
+| Prompt | `sketch` | Exposes `/sketch` in hosts that surface MCP prompts |
+| Tool | `open_canvas` | Opens the canvas **inline** (auto-falls back to localhost URL if client lacks UI support; adds expiring LAN link if `SHOWME_LAN_FALLBACK=1`) |
+| Tool | `open_canvas_pane` | Dedicated Antigravity desktop side-pane entrypoint (`+` menu) |
+| Tool | `open_mobile_canvas` | On-demand expiring, token-protected Wi-Fi link for phone/iPad/Duo browsers |
+| Tool | `get_latest_sketch` | Returns the latest saved sketch as an `image/png` block + note |
+| Tool | `list_sketches` | Lists recent saved sketches |
+| App-only Tools | `app_save_sketch`, `app_list_sketches`, `app_load_sketch` | Called only by the canvas UI (`visibility: ["app"]`) |
+
+---
+
+## License
+
+MIT © 2026 Jeremy Johnson

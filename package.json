@@ -1,0 +1,57 @@
+{
+  "name": "showme-mcp",
+  "version": "0.2.0",
+  "description": "Zero-bloat, pen- and touch-ready visual sketch canvas MCP App for Claude, Antigravity, Cursor, and ChatGPT.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "showme-mcp": "./dist/server.js"
+  },
+  "files": [
+    "dist",
+    "skills",
+    "assets",
+    "plugin.json",
+    "mcp_config.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build:ui": "vite build",
+    "build:server": "esbuild src/server.ts --bundle --platform=node --format=esm --target=node20 --outfile=dist/server.js --banner:js=\"#!/usr/bin/env node\" --packages=external",
+    "build": "npm run build:ui && npm run build:server && chmod +x dist/server.js",
+    "typecheck": "tsc --noEmit",
+    "dev:ui": "vite",
+    "preview:standalone": "node dist/server.js --open",
+    "test:mcp": "node scripts/smoke-test.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-app",
+    "canvas",
+    "sketch",
+    "wireframe",
+    "pointer-events",
+    "stylus",
+    "apple-pencil",
+    "claude",
+    "antigravity",
+    "cursor"
+  ],
+  "dependencies": {
+    "@modelcontextprotocol/ext-apps": "^2.2.0",
+    "@modelcontextprotocol/server": "^2.6.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/core": "^2.0.0",
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vite-plugin-singlefile": "^2.3.4"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "showme",
+  "version": "0.2.0",
+  "description": "Zero-bloat, pen- and touch-ready visual sketch canvas MCP App for showing UI edits instead of describing them.",
+  "license": "MIT",
+  "logo": "assets/logo.svg"
+}

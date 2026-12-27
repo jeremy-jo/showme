@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>ShowMe Canvas</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="shell" id="app-shell">
+      <header class="topbar">
+        <div
+          class="toolbar"
+          id="main-toolbar"
+          role="toolbar"
+          focusgroup="toolbar wrap"
+          aria-label="Drawing tools"
+          aria-controls="sketch-canvas"
+        >
+          <div class="tool-group" role="group" aria-label="Ink tools">
+            <button type="button" class="icon-btn" data-tool="pen" aria-pressed="true" aria-label="Pen (P)" title="Pen (P)"></button>
+            <button type="button" class="icon-btn" data-tool="highlighter" aria-pressed="false" aria-label="Highlighter (H)" title="Highlighter (H)"></button>
+            <button type="button" class="icon-btn" data-tool="eraser" aria-pressed="false" aria-label="Eraser (E)" title="Eraser (E)"></button>
+          </div>
+
+          <span class="sep" role="separator" aria-orientation="vertical"></span>
+
+          <div class="tool-group" role="group" aria-label="Shapes and labels">
+            <button type="button" class="icon-btn" data-tool="rect" aria-pressed="false" aria-label="Rectangle (R)" title="Rectangle (R)"></button>
+            <button type="button" class="icon-btn" data-tool="ellipse" aria-pressed="false" aria-label="Ellipse (O)" title="Ellipse (O)"></button>
+            <button type="button" class="icon-btn" data-tool="arrow" aria-pressed="false" aria-label="Arrow (A)" title="Arrow (A)"></button>
+            <button type="button" class="icon-btn" data-tool="text" aria-pressed="false" aria-label="Text label (T)" title="Text label (T)"></button>
+          </div>
+
+          <span class="sep" role="separator" aria-orientation="vertical"></span>
+
+          <div class="tool-group" role="group" aria-label="Color and stroke">
+            <button
+              type="button"
+              class="swatch-trigger"
+              id="style-trigger"
+              aria-label="Color and stroke width"
+              aria-haspopup="menu"
+              aria-expanded="false"
+              popovertarget="style-popover"
+              title="Color and stroke"
+            >
+              <span class="swatch-dot" id="active-color-dot"></span>
+            </button>
+          </div>
+
+          <span class="sep" role="separator" aria-orientation="vertical"></span>
+
+          <div class="tool-group" role="group" aria-label="History and image">
+            <button type="button" class="icon-btn" id="btn-undo" aria-disabled="true" aria-label="Undo" title="Undo (Ctrl/Cmd+Z)"></button>
+            <button type="button" class="icon-btn" id="btn-redo" aria-disabled="true" aria-label="Redo" title="Redo (Ctrl/Cmd+Shift+Z)"></button>
+            <button type="button" class="icon-btn" id="btn-image" aria-label="Add background image" title="Add screenshot or image (or paste/drop)"></button>
+          </div>
+
+          <span class="sep" role="separator" aria-orientation="vertical"></span>
+
+          <button
+            type="button"
+            class="icon-btn"
+            id="more-trigger"
+            aria-label="More options"
+            aria-haspopup="menu"
+            aria-expanded="false"
+            popovertarget="more-popover"
+            title="More options"
+          ></button>
+        </div>
+      </header>
+
+      <main class="stage" id="canvas-stage">
+        <canvas id="sketch-canvas" aria-label="Drawing canvas"></canvas>
+        <div class="empty-hint" id="empty-hint" aria-hidden="true">
+          <p class="empty-title">Show, don’t tell</p>
+          <p class="empty-sub">Sketch with pen, touch, or mouse · paste or drop a screenshot</p>
+        </div>
+        <div class="drop-overlay" id="drop-overlay" hidden>
+          <span>Drop image to annotate</span>
+        </div>
+        <input
+          type="text"
+          id="inline-text-input"
+          class="inline-text-input"
+          aria-label="Label text"
+          placeholder="Type label…"
+          hidden
+        />
+        <input
+          type="file"
+          id="image-file-input"
+          accept="image/png,image/jpeg,image/webp,image/gif"
+          hidden
+        />
+        <div class="pen-pill" id="pen-pill" hidden>
+          <button type="button" id="pen-only-quick" aria-pressed="false">Pen only: Off</button>
+        </div>
+      </main>
+
+      <footer class="bottombar">
+        <input
+          type="text"
+          id="note-input"
+          class="note-input"
+          placeholder="Optional note (e.g., move CTA up here)…"
+          aria-label="Optional note to attach with the sketch"
+        />
+        <div class="actions">
+          <button type="button" class="secondary-btn" id="btn-copy" aria-label="Copy PNG to clipboard" title="Copy PNG"></button>
+          <button type="button" class="primary-btn" id="btn-attach">
+            <span class="btn-icon" id="attach-icon"></span>
+            <span id="attach-label">Attach</span>
+          </button>
+        </div>
+      </footer>
+
+      <p class="status-region" id="status" role="status" aria-live="polite"></p>
+    </div>
+
+    <!-- Popover: Color, Stroke & Paper -->
+    <div id="style-popover" class="popover-panel" popover>
+      <div class="pop-section">
+        <span class="pop-label">Ink color</span>
+        <div class="color-row" id="color-swatches" role="group" aria-label="Ink colors"></div>
+      </div>
+      <div class="pop-section">
+        <div class="pop-row">
+          <label class="pop-label" for="stroke-size">Stroke size</label>
+          <span class="pop-value" id="stroke-size-val">4 px</span>
+        </div>
+        <input type="range" id="stroke-size" min="2" max="20" step="1" value="4" />
+      </div>
+      <div class="pop-section">
+        <span class="pop-label">Paper</span>
+        <div class="paper-row" role="group" aria-label="Paper color">
+          <button type="button" class="paper-btn" data-paper="light" aria-pressed="true">White</button>
+          <button type="button" class="paper-btn" data-paper="warm" aria-pressed="false">Warm</button>
+          <button type="button" class="paper-btn" data-paper="dark" aria-pressed="false">Dark</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Popover: Secondary actions -->
+    <div id="more-popover" class="popover-panel menu-panel" popover>
+      <div focusgroup="menu nomemory" aria-label="More options">
+        <button type="button" class="menu-item" id="menu-grid" aria-checked="true" role="menuitemcheckbox">
+          <span class="menu-icon" id="icon-grid"></span>
+          <span>Dot grid guide</span>
+        </button>
+        <button type="button" class="menu-item" id="menu-pen-only" aria-checked="false" role="menuitemcheckbox">
+          <span class="menu-icon" id="icon-stylus"></span>
+          <span>Pen only (palm rejection)</span>
+        </button>
+        <button type="button" class="menu-item" id="menu-download" role="menuitem">
+          <span class="menu-icon" id="icon-download"></span>
+          <span>Download PNG</span>
+        </button>
+        <button type="button" class="menu-item" id="menu-history" role="menuitem">
+          <span class="menu-icon" id="icon-history"></span>
+          <span>Recent sketches</span>
+        </button>
+        <hr class="menu-sep" />
+        <button type="button" class="menu-item" id="menu-clear-bg" role="menuitem" hidden>
+          <span class="menu-icon" id="icon-clear-bg"></span>
+          <span>Remove background image</span>
+        </button>
+        <button type="button" class="menu-item danger" id="menu-clear" role="menuitem">
+          <span class="menu-icon" id="icon-trash"></span>
+          <span>Clear canvas</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Popover: Recent sketches -->
+    <div id="history-popover" class="popover-panel history-panel" popover>
+      <div class="pop-row">
+        <span class="pop-label">Recent sketches</span>
+      </div>
+      <div id="history-list" class="history-list">
+        <p class="history-empty">No saved sketches yet.</p>
+      </div>
+    </div>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

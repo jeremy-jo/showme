@@ -1,0 +1,65 @@
+# ShowMe — Launch & Portfolio Copy
+
+Ready-to-paste copy for publishing **ShowMe** on GitHub, social media, or a portfolio article. Replace `<your-username>` with your GitHub handle.
+
+---
+
+## GitHub Repo Metadata
+
+- **Short Description:**
+  `Zero-bloat, pen- and touch-ready visual sketch canvas MCP App for Claude, Antigravity, Cursor, and ChatGPT — show, don't tell.`
+- **Suggested Topics:**
+  `mcp`, `mcp-app`, `model-context-protocol`, `canvas`, `sketch`, `wireframe`, `pointer-events`, `stylus`, `apple-pencil`, `surface-pen`, `claude`, `antigravity`, `cursor`, `typescript`, `open-source`
+
+---
+
+## Portfolio / Blog Intro
+
+> I kept running into the same friction when talking to AI about UI edits or visual ideas: typing three paragraphs to describe a layout when a five-second scribble says it instantly.
+>
+> So I built **ShowMe** — a tiny, MIT-licensed visual sketchpad built on the open **MCP Apps** standard (`io.modelcontextprotocol/ui`). No Excalidraw/tldraw bundle, no accounts, no watermarks — just raw HTML5 Pointer Events (pressure-sensitive stylus support, palm rejection, non-destructive screenshot markup) compiled into a single ~68 KB gzipped HTML file that renders right inside **Google Antigravity**, **Claude**, **Cursor**, and **ChatGPT**.
+>
+> Testing it across a laptop, web view, and a Surface Duo also surfaced a real-world hybrid-client quirk: MCP servers can detect *which app* lacks UI support via `clientCapabilities`, so CLI tools automatically get a localhost link — while native mobile apps can opt into a temporary, token-protected Wi-Fi link (`SHOWME_LAN_FALLBACK=1` or `open_mobile_canvas`) that expires after 20 minutes.
+
+---
+
+## Short Social Post (LinkedIn / Threads / Bluesky)
+
+Sometimes explaining a visual change to AI in words feels backwards. A 5-second sketch is faster.
+
+I built **ShowMe** — an open-source, zero-bloat sketch canvas built as an **MCP App** (`io.modelcontextprotocol/ui`):
+
+- Renders inline in Antigravity, Claude, Cursor, and ChatGPT
+- Pure Pointer Events (~68 KB gzipped, MIT) — pressure-sensitive pen, touch, mouse, and palm rejection
+- Paste or drop a screenshot to annotate without erasing the background
+- Auto-falls back to a local browser link in CLIs (and optional token-protected Wi-Fi link for phones/iPads/Duo)
+
+In the test below, I scribbled `JEREMY` + a rough geometric grid with a pen → attached it to my prompt → got back a finished Bauhaus print in one shot.
+
+Repo: `https://github.com/<your-username>/showme`
+
+---
+
+## X / Twitter Thread Draft
+
+1/ Describing a layout tweak to AI in text takes 4 sentences. Sketching it takes 4 seconds.
+
+So I built **ShowMe**: a tiny, open-source visual sketch canvas that runs right inside Antigravity, Claude, Cursor, and ChatGPT via MCP Apps. 🧵
+
+2/ Why not just wrap Excalidraw or tldraw?
+Because I wanted something instant, distraction-free, and MIT-licensed.
+ShowMe uses raw Pointer Events + an offscreen ink layer (so the eraser never erases pasted screenshots), bundled to ~68 KB gzipped with zero external deps.
+
+3/ Works across every input device:
+• Apple Pencil / Surface Pen / S Pen / USI stylus (pressure + coalesced events + palm rejection toggle)
+• Touchscreens & phones
+• Mouse / trackpad
+• Shapes, arrows, text labels, highlighter, White/Warm/Dark paper
+
+4/ Real-world lesson from testing on a Surface Duo:
+Web view rendered the inline MCP App beautifully. Native mobile app didn't yet.
+So ShowMe auto-detects non-UI clients (`io.modelcontextprotocol/ui`) for CLIs, and offers an opt-in, token-protected, 20-min auto-expiring Wi-Fi fallback link for device-switching.
+
+5/ Built it, sketched a rough Bauhaus layout with red ink, hit Attach, and got the finished print in one turn.
+
+MIT licensed — try it or fork it: `https://github.com/<your-username>/showme`
