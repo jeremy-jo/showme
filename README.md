@@ -24,7 +24,7 @@ Agents love good direction — and sometimes a picture really is worth a thousan
 
 I often find myself clipping screenshots, sharing links, or sketching ideas on paper or in tools like Figma. When the change is small, though, switching apps feels like too much friction — I just want to scribble it directly inside my session. That’s why I built **ShowMe**.
 
-I use a variety of AI tools, and lately I’ve been using Google’s **Antigravity** a lot. Its web view makes it easy to work from around the house, so being able to grab my pen on a Surface Duo and sketch a change right inside the chat has been super handy. Because ShowMe is built on the open MCP Apps standard, the same tiny canvas works in Antigravity, Claude, Cursor, ChatGPT, or a standalone browser.
+I use a variety of AI tools, and lately I’ve been using Google’s **Antigravity** a lot. Its web view makes it easy to work from around the house, so being able to grab my pen on an iPhone Duo and sketch a change right inside the chat has been super handy. Because ShowMe is built on the open MCP Apps standard, the same tiny canvas works in Antigravity, Claude, Cursor, ChatGPT, or a standalone browser.
 
 ## Why ShowMe?
 
@@ -90,8 +90,8 @@ ShowMe adapts cleanly to whichever harness, app, CLI, or OS you’re using:
 | **Windows 10 / 11** (Surface, touch laptops) | Yes (pressure + palm rejection) | Yes | Yes |
 | **Linux** (desktop, touchscreens, Wayland/X11) | Yes (where browser exposes Pointer Events) | Yes | Yes |
 | **iPadOS** (Apple Pencil in browser / web view) | Yes (pressure + coalesced events) | Yes | Yes |
-| **iOS** (iPhone) | — | Yes | — |
-| **Android / Surface Duo** (S Pen, USI, Slim Pen) | Yes (pressure + palm rejection) | Yes | — |
+| **iOS** (iPhone / iPhone Duo) | Yes (iPhone Duo pen) | Yes | — |
+| **Android** (tablets & phones, S Pen / USI) | Yes (pressure + palm rejection) | Yes | — |
 
 > **Switching between desktop & mobile mid-conversation?**  
 > An MCP server talks to your host machine — it can’t tell if you switched from your laptop to a native mobile app inside the same chat. Set `SHOWME_LAN_FALLBACK=1` (or pass `--lan-fallback`) to always print an expiring, token-protected Wi-Fi fallback link underneath the inline canvas, or ask for `open_mobile_canvas` whenever you need one.
@@ -118,7 +118,7 @@ Once installed, just talk normally:
 2. **Draw or mark up:** Sketch with a pen, finger, or mouse — or paste (`Cmd/Ctrl+V`) / drag a screenshot onto the canvas to annotate it.
 3. **Send it:** Tap **Attach**, type what you want in your regular chat box (the optional caption box inside the canvas is just for labeling your sketch!), and hit **Send**.
 
-> **On a phone, iPad, or Surface Duo?**  
+> **On a phone, iPad, or iPhone Duo?**  
 > If your AI app's web view supports MCP Apps (like `antigravity.google.com` or Claude on the web), the canvas opens right inside chat. If you're in a native mobile app that doesn't show it yet, just say *"give me a mobile link"* (or enable `SHOWME_LAN_FALLBACK=1`) to draw in your mobile browser.
 
 ---

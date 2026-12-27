@@ -19,9 +19,9 @@ Ready-to-paste copy for publishing **ShowMe** on GitHub, social media, or a port
 >
 > I often find myself clipping screenshots, sharing links, or sketching ideas on paper or in tools like Figma. When the change is small, though, leaving the conversation just to mock something up feels like too much friction. I just wanted to sketch it directly inside my session — so I built **ShowMe**.
 >
-> I use a variety of AI tools, and lately I've been using Google's **Antigravity** a lot. Its web view makes it easy to work from around the house, so being able to grab my pen on a Surface Duo and sketch a visual change right inside the chat has been super handy. Because ShowMe is built on the open **MCP Apps** standard (`io.modelcontextprotocol/ui`), that same tiny, MIT-licensed canvas (~68 KB gzipped, raw Pointer Events, non-destructive screenshot markup, zero external dependencies) works across **Antigravity**, **Claude**, **Cursor**, and **ChatGPT**.
+> I use a variety of AI tools, and lately I've been using Google's **Antigravity** a lot. Its web view makes it easy to work from around the house, so being able to grab my pen on an iPhone Duo and sketch a visual change right inside the chat has been super handy. Because ShowMe is built on the open **MCP Apps** standard (`io.modelcontextprotocol/ui`), that same tiny, MIT-licensed canvas (~68 KB gzipped, raw Pointer Events, non-destructive screenshot markup, zero external dependencies) works across **Antigravity**, **Claude**, **Cursor**, and **ChatGPT**.
 >
-> Testing it across a laptop, web view, and a Surface Duo also surfaced a real-world hybrid-client quirk: MCP servers can detect *which app* lacks UI support via `clientCapabilities`, so CLI tools automatically get a localhost link — while native mobile apps can opt into a temporary, token-protected Wi-Fi link (`SHOWME_LAN_FALLBACK=1` or `open_mobile_canvas`) that expires after 20 minutes.
+> Testing it across a laptop, web view, and an iPhone Duo also surfaced a real-world hybrid-client quirk: MCP servers can detect *which app* lacks UI support via `clientCapabilities`, so CLI tools automatically get a localhost link — while native mobile apps can opt into a temporary, token-protected Wi-Fi link (`SHOWME_LAN_FALLBACK=1` or `open_mobile_canvas`) that expires after 20 minutes.
 
 ---
 
@@ -60,7 +60,7 @@ ShowMe uses raw Pointer Events + an offscreen ink layer (so the eraser never era
 • Mouse / trackpad
 • Shapes, arrows, text labels, highlighter, White/Warm/Dark paper
 
-4/ Real-world lesson from testing on a Surface Duo:
+4/ Real-world lesson from testing on an iPhone Duo:
 Web view rendered the inline MCP App beautifully. Native mobile app didn't yet.
 So ShowMe auto-detects non-UI clients (`io.modelcontextprotocol/ui`) for CLIs, and offers an opt-in, token-protected, 20-min auto-expiring Wi-Fi fallback link for device-switching.
 
