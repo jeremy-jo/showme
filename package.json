@@ -1,7 +1,17 @@
 {
   "name": "showme-mcp",
   "version": "0.2.0",
+  "mcpName": "io.github.jeremy-jo/showme",
   "description": "Zero-bloat, pen- and touch-ready visual sketch canvas MCP App for Claude, Antigravity, Cursor, and ChatGPT.",
+  "author": "Jeremy Johnson",
+  "homepage": "https://github.com/jeremy-jo/showme#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jeremy-jo/showme.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jeremy-jo/showme/issues"
+  },
   "type": "module",
   "license": "MIT",
   "bin": {
@@ -10,9 +20,10 @@
   "files": [
     "dist",
     "skills",
-    "assets",
+    "assets/logo.svg",
     "plugin.json",
     "mcp_config.json",
+    "server.json",
     "README.md",
     "LICENSE"
   ],

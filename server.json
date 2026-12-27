@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.jeremy-jo/showme",
+  "title": "ShowMe",
+  "description": "Zero-bloat, pen- and touch-ready visual sketch canvas MCP App for showing UI edits and ideas inside AI chats.",
+  "version": "0.2.0",
+  "repository": {
+    "url": "https://github.com/jeremy-jo/showme",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "showme-mcp",
+      "version": "0.2.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
