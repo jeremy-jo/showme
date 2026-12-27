@@ -20,9 +20,11 @@
 
 ---
 
-Sometimes typing *"move the left box down a bit and add three horizontal bars beside a square"* takes five paragraphs — when a five-second scribble says it immediately.
+Agents love good direction — and sometimes a picture really is worth a thousand words.
 
-**ShowMe** pops open a clean drawing canvas right inside your conversation (or in your browser when a client doesn’t support inline UI). Sketch with an Apple Pencil, Surface Pen, S Pen, finger, or mouse — or paste a screenshot and mark it up with red ink — then tap **Attach** to hand the PNG straight to your assistant.
+I often find myself clipping screenshots, sharing links, or sketching ideas on paper or in tools like Figma. When the change is small, though, switching apps feels like too much friction — I just want to scribble it directly inside my session. That’s why I built **ShowMe**.
+
+I use a variety of AI tools, and lately I’ve been using Google’s **Antigravity** a lot. Its web view makes it easy to work from around the house, so being able to grab my pen on a Surface Duo and sketch a change right inside the chat has been super handy. Because ShowMe is built on the open MCP Apps standard, the same tiny canvas works in Antigravity, Claude, Cursor, ChatGPT, or a standalone browser.
 
 ## Why ShowMe?
 

@@ -15,9 +15,11 @@ Ready-to-paste copy for publishing **ShowMe** on GitHub, social media, or a port
 
 ## Portfolio / Blog Intro
 
-> I kept running into the same friction when talking to AI about UI edits or visual ideas: typing three paragraphs to describe a layout when a five-second scribble says it instantly.
+> Agents love good direction — and sometimes a picture really is worth a thousand words.
 >
-> So I built **ShowMe** — a tiny, MIT-licensed visual sketchpad built on the open **MCP Apps** standard (`io.modelcontextprotocol/ui`). No Excalidraw/tldraw bundle, no accounts, no watermarks — just raw HTML5 Pointer Events (pressure-sensitive stylus support, palm rejection, non-destructive screenshot markup) compiled into a single ~68 KB gzipped HTML file that renders right inside **Google Antigravity**, **Claude**, **Cursor**, and **ChatGPT**.
+> I often find myself clipping screenshots, sharing links, or sketching ideas on paper or in tools like Figma. When the change is small, though, leaving the conversation just to mock something up feels like too much friction. I just wanted to sketch it directly inside my session — so I built **ShowMe**.
+>
+> I use a variety of AI tools, and lately I've been using Google's **Antigravity** a lot. Its web view makes it easy to work from around the house, so being able to grab my pen on a Surface Duo and sketch a visual change right inside the chat has been super handy. Because ShowMe is built on the open **MCP Apps** standard (`io.modelcontextprotocol/ui`), that same tiny, MIT-licensed canvas (~68 KB gzipped, raw Pointer Events, non-destructive screenshot markup, zero external dependencies) works across **Antigravity**, **Claude**, **Cursor**, and **ChatGPT**.
 >
 > Testing it across a laptop, web view, and a Surface Duo also surfaced a real-world hybrid-client quirk: MCP servers can detect *which app* lacks UI support via `clientCapabilities`, so CLI tools automatically get a localhost link — while native mobile apps can opt into a temporary, token-protected Wi-Fi link (`SHOWME_LAN_FALLBACK=1` or `open_mobile_canvas`) that expires after 20 minutes.
 
