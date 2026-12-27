@@ -1,0 +1,110 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write # Required for GitHub OIDC auth with the Official MCP Registry
+      contents: read
+
+    env:
+      MCP_PUBLISHER_VERSION: v1.8.45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+          registry-url: "https://registry.npmjs.org"
+
+      - name: Verify versions match tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          TAG_VER="${GITHUB_REF_NAME#v}"
+          PKG_VER="$(node -p "require('./package.json').version")"
+          SRV_VER="$(node -p "require('./server.json').version")"
+          if [ "$TAG_VER" != "$PKG_VER" ] || [ "$TAG_VER" != "$SRV_VER" ]; then
+            echo "Version mismatch: tag=$TAG_VER package.json=$PKG_VER server.json=$SRV_VER" >&2
+            exit 1
+          fi
+          echo "Release version verified: $TAG_VER"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck, build, and smoke-test
+        run: |
+          npm run typecheck
+          npm run build
+          npm run test:mcp
+
+      - name: Publish to npm
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          PKG_NAME="$(node -p "require('./package.json').name")"
+          PKG_VER="$(node -p "require('./package.json').version")"
+          if npm view "${PKG_NAME}@${PKG_VER}" version >/dev/null 2>&1; then
+            echo "${PKG_NAME}@${PKG_VER} is already published on npm; skipping."
+            exit 0
+          fi
+          if [ -z "${NODE_AUTH_TOKEN:-}" ]; then
+            echo "::error::NPM_TOKEN repository secret is not set. Add an npm granular access token (or configure npm trusted publishing) in GitHub -> Settings -> Secrets and variables -> Actions."
+            exit 1
+          fi
+          npm publish --access public
+
+      - name: Wait for npm version to become visible
+        run: |
+          PKG_NAME="$(node -p "require('./package.json').name")"
+          PKG_VER="$(node -p "require('./package.json').version")"
+          for i in $(seq 1 24); do
+            if npm view "${PKG_NAME}@${PKG_VER}" version >/dev/null 2>&1; then
+              echo "${PKG_NAME}@${PKG_VER} is live on npm."
+              exit 0
+            fi
+            echo "Waiting for npm to index ${PKG_NAME}@${PKG_VER} ($i/24)..."
+            sleep 10
+          done
+          echo "::error::Timed out waiting for ${PKG_NAME}@${PKG_VER} to appear on npm."
+          exit 1
+
+      - name: Install Sigstore cosign
+        uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+
+      - name: Download and verify mcp-publisher CLI
+        run: |
+          set -euo pipefail
+          os="$(uname -s | tr '[:upper:]' '[:lower:]')"
+          arch="$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/')"
+          archive="mcp-publisher_${os}_${arch}.tar.gz"
+          base_url="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}"
+
+          curl --fail --location --silent --show-error --output "${archive}" "${base_url}/${archive}"
+          curl --fail --location --silent --show-error --output "${archive}.sigstore.json" "${base_url}/${archive}.sigstore.json"
+
+          cosign verify-blob \
+            --bundle "${archive}.sigstore.json" \
+            --certificate-identity-regexp "https://github.com/modelcontextprotocol/registry/.github/workflows/.*" \
+            --certificate-issuer "https://token.actions.githubusercontent.com" \
+            "${archive}"
+
+          tar xz -f "${archive}" mcp-publisher
+
+      - name: Validate server.json
+        run: ./mcp-publisher validate server.json
+
+      - name: Login to Official MCP Registry via GitHub OIDC
+        run: ./mcp-publisher login github-oidc
+
+      - name: Publish to Official MCP Registry
+        run: ./mcp-publisher publish
