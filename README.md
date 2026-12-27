@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo.svg" alt="ShowMe logo" width="72" height="72" />
+  <img src="https://raw.githubusercontent.com/jeremy-jo/showme/main/assets/logo.svg" alt="ShowMe logo" width="72" height="72" />
 </p>
 
 <h1 align="center">ShowMe</h1>
@@ -15,7 +15,7 @@
   <a href="#compatibility-matrix">Compatibility</a> ·
   <a href="#install-pick-the-easiest-path">Install</a> ·
   <a href="#security--privacy">Security</a> ·
-  <a href="docs/LAUNCH_COPY.md">Launch Copy</a>
+  <a href="https://github.com/jeremy-jo/showme/blob/main/docs/LAUNCH_COPY.md">Launch Copy</a>
 </p>
 
 ---
@@ -41,7 +41,7 @@ I use a variety of AI tools, and lately I’ve been using Google’s **Antigravi
 Ask for the canvas in plain English (or invoke `/sketch`), and ShowMe opens right inside your conversation:
 
 <p align="center">
-  <img src="assets/canvas-clean.png" alt="Clean ShowMe canvas with compact toolbar, dot grid, note field, and Save/Attach action" width="820" />
+  <img src="https://raw.githubusercontent.com/jeremy-jo/showme/main/assets/canvas-clean.png" alt="Clean ShowMe canvas with compact toolbar, dot grid, note field, and Save/Attach action" width="820" />
 </p>
 
 ### Example 1 — Freehand Sketch → UI Wireframe
@@ -50,7 +50,7 @@ Ask for the canvas in plain English (or invoke `/sketch`), and ShowMe opens righ
 
 | Sketch (Dark Paper + Chalk Ink) | Output |
 |---|---|
-| <img src="assets/example1-sketch.png" alt="Hand-drawn dark-mode wireframe sketch with logo, nav links, mega-menu dropdown, SALE box, and search bar" width="400" /> | <img src="assets/example1-output.jpg" alt="Modern dark-mode AgenticUI wireframe mockup generated from the hand-drawn sketch" width="400" /> |
+| <img src="https://raw.githubusercontent.com/jeremy-jo/showme/main/assets/example1-sketch.png" alt="Hand-drawn dark-mode wireframe sketch with logo, nav links, mega-menu dropdown, SALE box, and search bar" width="400" /> | <img src="https://raw.githubusercontent.com/jeremy-jo/showme/main/assets/example1-output.jpg" alt="Modern dark-mode AgenticUI wireframe mockup generated from the hand-drawn sketch" width="400" /> |
 
 ### Example 2 — Annotate an Imported Graphic → Updated Outcome
 
@@ -60,7 +60,7 @@ Paste (`Cmd/Ctrl+V`), drag & drop, or preload an existing image straight onto th
 
 | Annotated Graphic | Updated Outcome |
 |---|---|
-| <img src="assets/example2-annotated.png" alt="AgenticUI wireframe annotated with a red box and arrow moving nav links right, plus a white ocean horizon and palm tree drawn over the hero box" width="400" /> | <img src="assets/example2-output.jpg" alt="Updated AgenticUI mockup with right-aligned nav, aligned mega-menu caret, and twilight ocean beach hero background" width="400" /> |
+| <img src="https://raw.githubusercontent.com/jeremy-jo/showme/main/assets/example2-annotated.png" alt="AgenticUI wireframe annotated with a red box and arrow moving nav links right, plus a white ocean horizon and palm tree drawn over the hero box" width="400" /> | <img src="https://raw.githubusercontent.com/jeremy-jo/showme/main/assets/example2-output.jpg" alt="Updated AgenticUI mockup with right-aligned nav, aligned mega-menu caret, and twilight ocean beach hero background" width="400" /> |
 
 *(In UI-capable hosts, the canvas attaches a `showme://sketch/...` PNG resource link + your optional note directly onto your next message. Any vision model without `updateModelContext` can call `get_latest_sketch` to pull the same PNG.)*
 

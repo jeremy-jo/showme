@@ -770,7 +770,7 @@ async function boot(): Promise<void> {
     return;
   }
 
-  const app = new App({ name: 'ShowMe Canvas', version: '0.2.0' }, {});
+  const app = new App({ name: 'ShowMe Canvas', version: '0.2.1' }, {});
   mcpApp = app;
 
   // Register handlers BEFORE connect() so no initial notification is missed.

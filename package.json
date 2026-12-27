@@ -1,6 +1,6 @@
 {
   "name": "@jeremyjo/showme-mcp",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "mcpName": "io.github.jeremy-jo/showme",
   "description": "Zero-bloat, pen- and touch-ready visual sketch canvas MCP App for Claude, Antigravity, Cursor, and ChatGPT.",
   "author": "Jeremy Johnson",

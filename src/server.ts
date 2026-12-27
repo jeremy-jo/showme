@@ -416,7 +416,7 @@ async function startMcpServer(
 
   const server = new McpServer({
     name: 'showme',
-    version: '0.2.0',
+    version: '0.2.1',
   });
 
   const clientSupportsMcpApps = (): boolean => {
