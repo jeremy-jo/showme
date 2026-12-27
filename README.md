@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/jeremy-jo/showme/main/assets/logo.svg" alt="ShowMe logo" width="72" height="72" />
+  <img src="https://raw.githubusercontent.com/jeremy-jo/showme/main/assets/logo.png" alt="ShowMe logo" width="96" height="96" />
 </p>
 
 <h1 align="center">ShowMe</h1>
@@ -263,4 +263,4 @@ Clicking **Save PNG** writes the image to `~/.showme/sketches/`, prints the file
 
 ## License
 
-MIT © 2026 Jeremy Johnson
+MIT © 2026 [Jeremy Johnson](https://jeremyjohnsononline.com/)

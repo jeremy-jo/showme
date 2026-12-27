@@ -3,7 +3,7 @@
   "name": "io.github.jeremy-jo/showme",
   "title": "ShowMe",
   "description": "Zero-bloat, pen- and touch-ready visual sketch canvas MCP App for showing UI edits and ideas inside AI chats.",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "repository": {
     "url": "https://github.com/jeremy-jo/showme",
     "source": "github"
@@ -12,7 +12,7 @@
     {
       "registryType": "npm",
       "identifier": "@jeremyjo/showme-mcp",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "transport": {
         "type": "stdio"
       }
