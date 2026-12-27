@@ -20,11 +20,11 @@
 
 ---
 
-Agents love good direction — and sometimes a picture really is worth a thousand words.
+Agents love good direction, and sometimes a picture really is worth a thousand words, and this app lets you speak to your agent "visually" with a super simple canvas to direct your agent beyond words.
 
-I often find myself clipping screenshots, sharing links, or sketching ideas on paper or in tools like Figma. When the change is small, though, switching apps feels like too much friction — I just want to scribble it directly inside my session. That’s why I built **ShowMe**.
+For me, I often find myself clipping screenshots, sharing links, or sketching ideas on paper (and taking a photo) or in tools like Figma. When the change is small, though, switching apps feels like too much friction; I just want to scribble it directly inside my session. That’s why I built **ShowMe**.
 
-I use a variety of AI tools, and lately I’ve been using Google’s **Antigravity** a lot. Its web view makes it easy to work from around the house, so being able to grab my pen on an iPhone Duo and sketch a change right inside the chat has been super handy. Because ShowMe is built on the open MCP Apps standard, the same tiny canvas works in Antigravity, Claude, Cursor, ChatGPT, or a standalone browser.
+I use a variety of AI tools, and lately I’ve been using Google’s **Antigravity** for many personal projects. They also have a great web view, which makes it easy to work from around the house on my phone, so being able to grab my Apple Pencil and my iPhone Duo and sketch a change right inside the chat has been super handy. Because ShowMe is built on the open MCP Apps standard, the same tiny canvas works in Antigravity, Claude, Cursor, ChatGPT, or a standalone browser.
 
 ## Why ShowMe?
 
