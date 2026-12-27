@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.jeremy-jo/showme",
   "title": "ShowMe",
-  "description": "Zero-bloat, pen- and touch-ready visual sketch canvas MCP App for showing UI edits and ideas inside AI chats.",
+  "description": "Pen- & touch-ready visual sketch canvas MCP App for AI chats — show, don't tell.",
   "version": "0.2.2",
   "repository": {
     "url": "https://github.com/jeremy-jo/showme",
