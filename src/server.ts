@@ -567,7 +567,8 @@ async function startMcpServer(
     }
 
     const title = args.title?.trim() || existing?.title || 'Quick sketch';
-    const note = args.prompt?.trim() || existing?.note || '';
+    const note = existing?.note || '';
+    const hint = args.prompt?.trim() || '';
     const supportsUi = clientSupportsMcpApps();
 
     // Auto-start a fallback HTTP URL when:
@@ -579,7 +580,7 @@ async function startMcpServer(
         lan: lanFallbackEnabled,
         sketchId,
         title,
-        note,
+        note: hint || note,
       });
     }
 
@@ -589,6 +590,7 @@ async function startMcpServer(
       sketchId,
       title,
       note,
+      hint,
       backgroundDataUrl,
       warning: bgFromPath.warning,
       dataDir: store.dir,

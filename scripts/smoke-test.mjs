@@ -133,7 +133,8 @@ try {
     arguments: { title: 'Header test', prompt: 'Move CTA left' },
   });
   assert.equal(openRes.structuredContent.title, 'Header test');
-  assert.equal(openRes.structuredContent.note, 'Move CTA left');
+  assert.equal(openRes.structuredContent.hint, 'Move CTA left');
+  assert.equal(openRes.structuredContent.note, '');
   assert.equal(openRes.structuredContent.supportsMcpApps, false);
   assert.ok(
     openRes.structuredContent.fallbackUrl?.startsWith('http://127.0.0.1:'),

@@ -38,6 +38,7 @@ interface OpenCanvasPayload {
   sketchId?: string;
   title?: string;
   note?: string;
+  hint?: string;
   backgroundDataUrl?: string;
   warning?: string;
 }
@@ -162,7 +163,8 @@ const engine = new ShowMeEngine(canvas, {
     inlineText.style.left = `${Math.max(8, Math.min(clientX - stageRect.left, stageRect.width - 150))}px`;
     inlineText.style.top = `${Math.max(8, Math.min(clientY - stageRect.top - 14, stageRect.height - 44))}px`;
     inlineText.hidden = false;
-    window.setTimeout(() => inlineText.focus(), 0);
+    // Focus synchronously inside the user gesture so Mobile Safari opens the keyboard.
+    inlineText.focus({ preventScroll: true });
   },
 });
 
@@ -744,6 +746,7 @@ async function applyOpenPayload(payload?: OpenCanvasPayload): Promise<void> {
   if (!payload) return;
   if (payload.sketchId) currentSketchId = payload.sketchId;
   if (payload.title) currentTitle = payload.title;
+  if (payload.hint) noteInput.placeholder = payload.hint;
   if (payload.note && !noteInput.value) noteInput.value = payload.note;
   if (payload.backgroundDataUrl) {
     try {
@@ -761,20 +764,20 @@ async function applyOpenPayload(payload?: OpenCanvasPayload): Promise<void> {
 async function boot(): Promise<void> {
   if (isStandalone) {
     attachLabel.textContent = 'Save PNG';
-    if (window.__SHOWME_INIT__?.note && !noteInput.value) {
-      noteInput.value = window.__SHOWME_INIT__.note;
+    if (window.__SHOWME_INIT__?.note) {
+      noteInput.placeholder = window.__SHOWME_INIT__.note;
     }
     return;
   }
 
-  const app = new App({ name: 'ShowMe Canvas', version: '0.1.0' }, {});
+  const app = new App({ name: 'ShowMe Canvas', version: '0.2.0' }, {});
   mcpApp = app;
 
   // Register handlers BEFORE connect() so no initial notification is missed.
   app.ontoolinput = ({ arguments: args }) => {
     const a = args as { title?: string; prompt?: string } | undefined;
     if (a?.title) currentTitle = a.title;
-    if (a?.prompt && !noteInput.value) noteInput.value = a.prompt;
+    if (a?.prompt) noteInput.placeholder = a.prompt;
   };
 
   app.ontoolresult = (result) => {

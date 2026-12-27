@@ -367,7 +367,6 @@ export class ShowMeEngine {
     }
 
     if (this.tool === 'text') {
-      e.preventDefault();
       const pt = this.toCanvasPoint(e);
       this.onRequestTextInput?.(e.clientX, e.clientY, pt.x, pt.y);
       return;
