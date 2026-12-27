@@ -23,7 +23,8 @@
     "typecheck": "tsc --noEmit",
     "dev:ui": "vite",
     "preview:standalone": "node dist/server.js --open",
-    "test:mcp": "node scripts/smoke-test.mjs"
+    "test:mcp": "node scripts/smoke-test.mjs",
+    "prepublishOnly": "npm run typecheck && npm run build && npm run test:mcp"
   },
   "keywords": [
     "mcp",

@@ -13,7 +13,7 @@
 <p align="center">
   <a href="#how-it-works">How It Works</a> ·
   <a href="#compatibility-matrix">Compatibility</a> ·
-  <a href="#quick-start">Quick Start</a> ·
+  <a href="#install-pick-the-easiest-path">Install</a> ·
   <a href="#security--privacy">Security</a> ·
   <a href="docs/LAUNCH_COPY.md">Launch Copy</a>
 </p>
@@ -96,11 +96,39 @@ ShowMe adapts cleanly to whichever harness, app, CLI, or OS you’re using:
 
 ---
 
-## Quick Start
+## Install (Pick the Easiest Path)
 
-### 1. Build from source
+### Option 1 — Easiest for designers & PMs: Ask your AI to install it
+
+No terminal commands required. Paste this one sentence into **Google Antigravity**, **Claude Code**, or **Cursor** and let your assistant set it up for you:
+
+```text
+Install the ShowMe sketch canvas plugin from https://github.com/<your-username>/showme, build it, register it for this app, and let me know when it's ready to use.
+```
+
+*(Note: replace `<your-username>` with the repo URL. Requires [Node.js 20+](https://nodejs.org/) on your computer — if you don't have it, your assistant can help install it.)*
+
+### Option 2 — Everyday use (no commands to memorize)
+
+Once installed, just talk normally:
+
+1. **Say:** *"Let me sketch this"* or *"Open the ShowMe canvas."*
+2. **Draw or mark up:** Sketch with a pen, finger, or mouse — or paste (`Cmd/Ctrl+V`) / drag a screenshot onto the canvas to annotate it.
+3. **Send it:** Tap **Attach**, type what you want in your regular chat box (the optional caption box inside the canvas is just for labeling your sketch!), and hit **Send**.
+
+> **On a phone, iPad, or Surface Duo?**  
+> If your AI app's web view supports MCP Apps (like `antigravity.google.com` or Claude on the web), the canvas opens right inside chat. If you're in a native mobile app that doesn't show it yet, just say *"give me a mobile link"* (or enable `SHOWME_LAN_FALLBACK=1`) to draw in your mobile browser.
+
+---
+
+<details>
+<summary><strong>Manual setup (for developers &amp; custom configs)</strong></summary>
+
+<br />
 
 Requirements: **Node.js >= 20**.
+
+#### Build from source
 
 ```bash
 git clone https://github.com/<your-username>/showme.git
@@ -109,8 +137,6 @@ npm install
 npm run build
 npm run test:mcp
 ```
-
-### 2. Connect to your AI client
 
 #### Google Antigravity (Plugin — includes MCP App + `showme` skill)
 
@@ -161,14 +187,16 @@ Add to your MCP config JSON:
 }
 ```
 
-#### Standalone CLI (no MCP host required)
+#### Standalone Browser (no AI app required)
 
 ```bash
 node dist/server.js --open     # Opens localhost-only canvas in your default browser
 node dist/server.js --lan      # Also prints a token-protected local Wi-Fi link for phone/iPad/Duo
 ```
 
-Clicking **Save PNG** writes the image to `~/.showme/sketches/`, prints the file path, and copies your note + path to your clipboard.
+Clicking **Save PNG** writes the image to `~/.showme/sketches/`, prints the file path, and copies your caption + path to your clipboard.
+
+</details>
 
 ---
 
