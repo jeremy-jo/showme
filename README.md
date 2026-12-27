@@ -105,10 +105,10 @@ ShowMe adapts cleanly to whichever harness, app, CLI, or OS you’re using:
 No terminal commands required. Paste this one sentence into **Google Antigravity**, **Claude Code**, or **Cursor** and let your assistant set it up for you:
 
 ```text
-Install the ShowMe sketch canvas plugin from https://github.com/<your-username>/showme, build it, register it for this app, and let me know when it's ready to use.
+Install the ShowMe sketch canvas plugin from https://github.com/jeremy-jo/showme, build it, register it for this app, and let me know when it's ready to use.
 ```
 
-*(Note: replace `<your-username>` with the repo URL. Requires [Node.js 20+](https://nodejs.org/) on your computer — if you don't have it, your assistant can help install it.)*
+*(Note: replace `jeremy-jo` with the repo URL. Requires [Node.js 20+](https://nodejs.org/) on your computer — if you don't have it, your assistant can help install it.)*
 
 ### Option 2 — Everyday use (no commands to memorize)
 
@@ -133,7 +133,7 @@ Requirements: **Node.js >= 20**.
 #### Build from source
 
 ```bash
-git clone https://github.com/<your-username>/showme.git
+git clone https://github.com/jeremy-jo/showme.git
 cd showme
 npm install
 npm run build

@@ -1,6 +1,6 @@
 # ShowMe — Launch & Portfolio Copy
 
-Ready-to-paste copy for publishing **ShowMe** on GitHub, social media, or a portfolio article. Replace `<your-username>` with your GitHub handle.
+Ready-to-paste copy for publishing **ShowMe** on GitHub, social media, or a portfolio article. Replace `jeremy-jo` with your GitHub handle.
 
 ---
 
@@ -40,7 +40,7 @@ In the examples below:
 1. I sketched a rough dark-mode UI wireframe on the blank canvas → got a modern `AgenticUI` mock in one turn.
 2. I imported that mock back onto the canvas, circled the nav with a red arrow to move it right, and scribbled a beach horizon + palm tree over the hero → got the updated UI cleanly on the next turn.
 
-Repo: `https://github.com/<your-username>/showme`
+Repo: `https://github.com/jeremy-jo/showme`
 
 ---
 
@@ -68,4 +68,4 @@ So ShowMe auto-detects non-UI clients (`io.modelcontextprotocol/ui`) for CLIs, a
 • Blank dark canvas → chalk wireframe → modern AgenticUI mock
 • Imported that mock back onto the canvas → red arrow + white waves/palm tree sketch → updated hero & right-aligned nav
 
-MIT licensed — try it or fork it: `https://github.com/<your-username>/showme`
+MIT licensed — try it or fork it: `https://github.com/jeremy-jo/showme`
