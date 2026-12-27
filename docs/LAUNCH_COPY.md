@@ -34,7 +34,9 @@ I built **ShowMe** — an open-source, zero-bloat sketch canvas built as an **MC
 - Paste or drop a screenshot to annotate without erasing the background
 - Auto-falls back to a local browser link in CLIs (and optional token-protected Wi-Fi link for phones/iPads/Duo)
 
-In the test below, I scribbled `JEREMY` + a rough geometric grid with a pen → attached it to my prompt → got back a finished Bauhaus print in one shot.
+In the examples below:
+1. I sketched a rough dark-mode UI wireframe on the blank canvas → got a modern `AgenticUI` mock in one turn.
+2. I imported that mock back onto the canvas, circled the nav with a red arrow to move it right, and scribbled a beach horizon + palm tree over the hero → got the updated UI cleanly on the next turn.
 
 Repo: `https://github.com/<your-username>/showme`
 
@@ -60,6 +62,8 @@ ShowMe uses raw Pointer Events + an offscreen ink layer (so the eraser never era
 Web view rendered the inline MCP App beautifully. Native mobile app didn't yet.
 So ShowMe auto-detects non-UI clients (`io.modelcontextprotocol/ui`) for CLIs, and offers an opt-in, token-protected, 20-min auto-expiring Wi-Fi fallback link for device-switching.
 
-5/ Built it, sketched a rough Bauhaus layout with red ink, hit Attach, and got the finished print in one turn.
+5/ Tested two full loops:
+• Blank dark canvas → chalk wireframe → modern AgenticUI mock
+• Imported that mock back onto the canvas → red arrow + white waves/palm tree sketch → updated hero & right-aligned nav
 
 MIT licensed — try it or fork it: `https://github.com/<your-username>/showme`

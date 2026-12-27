@@ -36,27 +36,29 @@ Sometimes typing *"move the left box down a bit and add three horizontal bars be
 
 ## How It Works
 
-### 1. Ask for the canvas in plain English (or `/sketch`)
-
-> *"Open the sketch canvas so I can explain a graphic I want you to create in the Bauhaus style."*
+Ask for the canvas in plain English (or invoke `/sketch`), and ShowMe opens right inside your conversation:
 
 <p align="center">
   <img src="assets/canvas-clean.png" alt="Clean ShowMe canvas with compact toolbar, dot grid, note field, and Save/Attach action" width="820" />
 </p>
 
-### 2. Draw directly with pen, touch, or mouse — then hit **Attach**
+### Example 1 — Freehand Sketch → UI Wireframe
 
-<p align="center">
-  <img src="assets/example-sketch.png" alt="Quick red-pen hand-drawn sketch spelling JEREMY over a horizontal divider and asymmetric geometric grid" width="680" />
-</p>
+> *"This is a sketch for a site that has new and upcoming UI widgets for agentic design. I just need a rough wireframe mock, something that looks modern and friendly and a dark mode aesthetic."*
 
-### 3. Follow up with your prompt — your assistant sees the sketch natively
+| Sketch (Dark Paper + Chalk Ink) | Output |
+|---|---|
+| <img src="assets/example1-sketch.png" alt="Hand-drawn dark-mode wireframe sketch with logo, nav links, mega-menu dropdown, SALE box, and search bar" width="400" /> | <img src="assets/example1-output.jpg" alt="Modern dark-mode AgenticUI wireframe mockup generated from the hand-drawn sketch" width="400" /> |
 
-> *"Here is the sketch of what I’m looking for."*
+### Example 2 — Annotate an Imported Graphic → Updated Outcome
 
-<p align="center">
-  <img src="assets/example-bauhaus-poster.jpg" alt="Finished Weimar/Dessau Bauhaus poster generated from the hand-drawn sketch" width="680" />
-</p>
+Paste (`Cmd/Ctrl+V`), drag & drop, or preload an existing image straight onto the canvas. The eraser only touches the ink layer, so you can iterate freely without damaging the underlying graphic.
+
+> *"Can you move the nav items over to the right and in the background of that main hero box, a water and beach scene?"*
+
+| Annotated Graphic | Updated Outcome |
+|---|---|
+| <img src="assets/example2-annotated.png" alt="AgenticUI wireframe annotated with a red box and arrow moving nav links right, plus a white ocean horizon and palm tree drawn over the hero box" width="400" /> | <img src="assets/example2-output.jpg" alt="Updated AgenticUI mockup with right-aligned nav, aligned mega-menu caret, and twilight ocean beach hero background" width="400" /> |
 
 *(In UI-capable hosts, the canvas attaches a `showme://sketch/...` PNG resource link + your optional note directly onto your next message. Any vision model without `updateModelContext` can call `get_latest_sketch` to pull the same PNG.)*
 
