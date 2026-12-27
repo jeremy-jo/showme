@@ -105,12 +105,19 @@ ShowMe adapts cleanly to whichever harness, app, CLI, or OS you’re using:
 No terminal commands required. Paste this one sentence into **Google Antigravity**, **Claude Code**, or **Cursor** and let your assistant set it up for you:
 
 ```text
-Install the ShowMe sketch canvas plugin from https://github.com/jeremy-jo/showme, build it, register it for this app, and let me know when it's ready to use.
+Add the @jeremyjo/showme-mcp MCP App server (via npx -y @jeremyjo/showme-mcp) so I can sketch visuals in chat, and let me know when it's ready to use.
 ```
 
-*(Note: replace `jeremy-jo` with the repo URL. Requires [Node.js 20+](https://nodejs.org/) on your computer — if you don't have it, your assistant can help install it.)*
+*(Requires [Node.js 20+](https://nodejs.org/) on your computer — if you don't have it, your assistant can help install it.)*
 
-### Option 2 — Everyday use (no commands to memorize)
+### Option 2 — One-line run (no cloning or building)
+
+```bash
+npx -y @jeremyjo/showme-mcp --open   # Try it instantly in your browser
+npx -y @jeremyjo/showme-mcp --lan    # Open with a token-protected Wi-Fi link for phone/iPad/iPhone Duo
+```
+
+### Everyday use (no commands to memorize)
 
 Once installed, just talk normally:
 
@@ -130,19 +137,31 @@ Once installed, just talk normally:
 
 Requirements: **Node.js >= 20**.
 
-#### Build from source
+#### Claude Code (one command)
 
 ```bash
-git clone https://github.com/jeremy-jo/showme.git
-cd showme
-npm install
-npm run build
-npm run test:mcp
+claude mcp add showme -- npx -y @jeremyjo/showme-mcp
+```
+
+#### Claude Desktop / Cursor (`mcp.json`)
+
+```json
+{
+  "mcpServers": {
+    "showme": {
+      "command": "npx",
+      "args": ["-y", "@jeremyjo/showme-mcp"]
+    }
+  }
+}
 ```
 
 #### Google Antigravity (Plugin — includes MCP App + `showme` skill)
 
 ```bash
+git clone https://github.com/jeremy-jo/showme.git
+cd showme
+npm install && npm run build && npm run test:mcp
 ln -s "$(pwd)" ~/.gemini/config/plugins/showme
 ```
 
@@ -152,14 +171,14 @@ Once discovered, **ShowMe** gives you:
 - The `showme` skill (*"let me sketch this"* opens it automatically)
 - On-demand `open_mobile_canvas` for native mobile apps
 
-To always include a tokenized local Wi-Fi fallback link for switching between desktop and phone/Duo/iPad, add `env` to `mcp_config.json`:
+To always include a tokenized local Wi-Fi fallback link for switching between desktop and phone/iPad/iPhone Duo, add `env` to `mcp_config.json`:
 
 ```json
 {
   "mcpServers": {
     "showme": {
-      "command": "node",
-      "args": ["${PLUGIN_ROOT}/dist/server.js", "--data-dir=${PLUGIN_DATA}"],
+      "command": "npx",
+      "args": ["-y", "@jeremyjo/showme-mcp"],
       "env": {
         "SHOWME_LAN_FALLBACK": "1"
       }
@@ -168,32 +187,11 @@ To always include a tokenized local Wi-Fi fallback link for switching between de
 }
 ```
 
-#### Claude Code
-
-```bash
-claude mcp add showme -- node /ABSOLUTE/PATH/TO/showme/dist/server.js
-```
-
-#### Claude Desktop / Cursor
-
-Add to your MCP config JSON:
-
-```json
-{
-  "mcpServers": {
-    "showme": {
-      "command": "node",
-      "args": ["/ABSOLUTE/PATH/TO/showme/dist/server.js"]
-    }
-  }
-}
-```
-
 #### Standalone Browser (no AI app required)
 
 ```bash
-node dist/server.js --open     # Opens localhost-only canvas in your default browser
-node dist/server.js --lan      # Also prints a token-protected local Wi-Fi link for phone/iPad/Duo
+npx -y @jeremyjo/showme-mcp --open   # Opens localhost-only canvas in your default browser
+npx -y @jeremyjo/showme-mcp --lan    # Also prints a token-protected local Wi-Fi link
 ```
 
 Clicking **Save PNG** writes the image to `~/.showme/sketches/`, prints the file path, and copies your caption + path to your clipboard.

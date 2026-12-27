@@ -41,6 +41,7 @@ In the examples below:
 2. I imported that mock back onto the canvas, circled the nav with a red arrow to move it right, and scribbled a beach horizon + palm tree over the hero → got the updated UI cleanly on the next turn.
 
 Repo: `https://github.com/jeremy-jo/showme`
+Try it: `npx -y @jeremyjo/showme-mcp --open`
 
 ---
 
@@ -68,4 +69,4 @@ So ShowMe auto-detects non-UI clients (`io.modelcontextprotocol/ui`) for CLIs, a
 • Blank dark canvas → chalk wireframe → modern AgenticUI mock
 • Imported that mock back onto the canvas → red arrow + white waves/palm tree sketch → updated hero & right-aligned nav
 
-MIT licensed — try it or fork it: `https://github.com/jeremy-jo/showme`
+MIT licensed — try it or fork it: `https://github.com/jeremy-jo/showme` (`npx -y @jeremyjo/showme-mcp --open`)
